@@ -10,9 +10,8 @@ public class Bird {
     int width, height;
 
     int speed;
-    int jumpHeight;
-    final int maxHeightOfJump = 200;
-    boolean jump;
+    int jumpCounter;
+    static final int JUMP_FRAMES = 15;
 
     int frameCounter;
     Texture[] framesArray;
@@ -24,6 +23,7 @@ public class Bird {
         this.width = width;
         this.height = height;
         frameCounter = 0;
+        jumpCounter = 0;
 
         framesArray = new Texture[]{
             new Texture("bird0.png"),
@@ -34,24 +34,19 @@ public class Bird {
     }
 
     public void onClick() {
-        jump = true;
-        jumpHeight = maxHeightOfJump + y;
+        jumpCounter = JUMP_FRAMES;
     }
 
     public void fly() {
-        if (y >= jumpHeight) {
-            jump = false;
-        }
-
-        if (jump) {
+        if (jumpCounter > 0) {
             y += speed;
+            jumpCounter--;
         } else {
             y -= speed;
         }
 
         if (y < -height)
             y = -height;
-
     }
 
     public void draw(Batch batch) {
@@ -69,5 +64,4 @@ public class Bird {
             texture.dispose();
         }
     }
-
 }

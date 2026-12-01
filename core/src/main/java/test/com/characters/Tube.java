@@ -9,6 +9,7 @@ public class Tube {
     Texture tubeTexture, flippedTubeTexture;
     int x, y, d;
     boolean isPointReceived = false;
+
     public Tube(int x, int y) {
         this.x = x;
         this.y = y;
@@ -24,7 +25,7 @@ public class Tube {
         batch.draw(flippedTubeTexture, x, y2, 100, 574);
     }
 
-    public void move(){
+    public void move() {
         x -= 5;
         if (x < -100) {
             x = 2400;
@@ -34,7 +35,7 @@ public class Tube {
     }
 
     public boolean needAddPoint(Bird bird) {
-        if (!isPointReceived && x + 100 <= bird.x){
+        if (!isPointReceived && x + 100 <= bird.x) {
             isPointReceived = true;
             return true;
         }
@@ -49,7 +50,8 @@ public class Tube {
         return overlapX && (hitBottomTube || hitTopTube);
     }
 
-    void dispose() {
+    public void dispose() {
         tubeTexture.dispose();
+        flippedTubeTexture.dispose();
     }
 }

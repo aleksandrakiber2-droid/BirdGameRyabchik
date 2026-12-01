@@ -24,7 +24,7 @@ public class ScreenGame implements Screen {
     public ScreenGame(MyGdxGame myGdxGame) {
         Random r = new Random();
         this.myGdxGame = myGdxGame;
-        bird = new Bird(0, 360, 1, 75, 60);
+        bird = new Bird(0, 360, 5, 75, 60);
         tubes = new Tube[10];
         for (int i = 0; i < tubes.length; i++) {
             tubes[i] = new Tube(i * 250 + 500, -200 + r.nextInt(-300, 0));
@@ -36,7 +36,7 @@ public class ScreenGame implements Screen {
         lost = false;
         gamePoints = 0;
         pointCounter = new PointCounter(100, 100);
-        background = new MovingBackground();
+        background = new MovingBackground("game_bg.png");
     }
 
     @Override
@@ -63,49 +63,43 @@ public class ScreenGame implements Screen {
             if (!bird.isInField()) {
                 lost = true;
             }
+        } else {
+            // Передаем текущие очки в экран рестарта
+            myGdxGame.setScreen(new ScreenRestart(myGdxGame, gamePoints));
         }
 
         background.move();
 
         ScreenUtils.clear(0, 0, 1, 1);
-
         myGdxGame.camera.update();
         myGdxGame.batch.setProjectionMatrix(myGdxGame.camera.combined);
 
         myGdxGame.batch.begin();
-        /////////////////// отрисовка ///////////////////////////
         background.draw(myGdxGame.batch);
         bird.draw(myGdxGame.batch);
         for (Tube tube : tubes) {
             tube.draw(myGdxGame.batch);
         }
         pointCounter.draw(myGdxGame.batch, gamePoints);
-        /////////////////////////////////////////////////////////
         myGdxGame.batch.end();
-
-
-
-
     }
 
     @Override
-    public void resize(int width, int height) {
-    }
-
+    public void resize(int width, int height) {}
     @Override
-    public void pause() {
-    }
-
+    public void pause() {}
     @Override
-    public void resume() {
-    }
-
+    public void resume() {}
     @Override
-    public void hide() {
-    }
+    public void hide() {}
 
     @Override
     public void dispose() {
         bird.dispose();
+        for (Tube tube : tubes) {
+            tube.dispose();
+        }
+        background.dispose();
+        pointCounter.dispose();
     }
 }

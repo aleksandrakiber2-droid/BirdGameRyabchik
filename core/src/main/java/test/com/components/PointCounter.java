@@ -22,7 +22,7 @@ public class PointCounter {
         font.draw(batch, "Count: " + countOfPoints, x, y);
     }
 
-    void dispose() {
+    public void dispose() {
         font.dispose();
     }
 }
